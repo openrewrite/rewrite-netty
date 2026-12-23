@@ -98,7 +98,7 @@ class UpgradeNetty_3_2_to_4_1Test implements RewriteTest {
               """,
             """
               import io.netty.channel.ChannelHandler;
-              
+
               @ChannelHandler.Sharable
               class Test {
               }
