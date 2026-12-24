@@ -42,7 +42,7 @@ public class RemoveChannelStateEventParameter extends Recipe {
 
                 return m.withParameters(ListUtils.map(m.getParameters(), param -> {
                     if (param instanceof J.VariableDeclarations &&
-                        TypeUtils.isOfClassType(((J.VariableDeclarations) param).getType(), "org.jboss.netty.channel.ChannelStateEvent")) {
+                            TypeUtils.isOfClassType(((J.VariableDeclarations) param).getType(), "org.jboss.netty.channel.ChannelStateEvent")) {
                         maybeRemoveImport("org.jboss.netty.channel.ChannelStateEvent");
                         return null;
                     }

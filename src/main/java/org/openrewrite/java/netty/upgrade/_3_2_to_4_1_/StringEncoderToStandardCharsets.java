@@ -66,9 +66,9 @@ public class StringEncoderToStandardCharsets extends Recipe {
                 JavaType.Class type = (JavaType.Class) nc.getType();
 
                 if (!"org.jboss.netty.handler.codec.string.StringEncoder".equals(type.getFullyQualifiedName()) ||
-                    nc.getArguments() == null ||
-                    nc.getArguments().size() != 1 ||
-                    !(nc.getArguments().get(0) instanceof J.Literal)) {
+                        nc.getArguments() == null ||
+                        nc.getArguments().size() != 1 ||
+                        !(nc.getArguments().get(0) instanceof J.Literal)) {
                     return nc;
                 }
                 J.Literal literal = (J.Literal) nc.getArguments().get(0);
@@ -88,7 +88,7 @@ public class StringEncoderToStandardCharsets extends Recipe {
                 maybeAddImport("java.nio.charset.StandardCharsets");
 
                 JavaTemplate template = JavaTemplate.builder(
-                                "new StringEncoder(StandardCharsets." + constantName + ")")
+                        "new StringEncoder(StandardCharsets." + constantName + ")")
                         .imports("io.netty.handler.codec.string.StringEncoder")
                         .imports("java.nio.charset.StandardCharsets")
                         .javaParser(JavaParser.fromJavaVersion().classpathFromResources(ctx, "netty-codec-base"))

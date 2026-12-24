@@ -28,38 +28,38 @@ class StringEncoderToStandardCharsetsTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipe(new StringEncoderToStandardCharsets())
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "netty-3"));
+                .recipe(new StringEncoderToStandardCharsets())
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "netty-3"));
     }
 
     @DocumentExample
     @Test
     void changeStringEncoderConstructor() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.jboss.netty.handler.codec.string.StringEncoder;
+                //language=java
+                java(
+                        """
+                                import org.jboss.netty.handler.codec.string.StringEncoder;
 
-              class Test {
-                  public void test() {
-                      new StringEncoder("UTF-8");
-                  }
-              }
-              """,
-            """
-              import io.netty.handler.codec.string.StringEncoder;
+                                class Test {
+                                    public void test() {
+                                        new StringEncoder("UTF-8");
+                                    }
+                                }
+                                """,
+                        """
+                                import io.netty.handler.codec.string.StringEncoder;
 
-              import java.nio.charset.StandardCharsets;
+                                import java.nio.charset.StandardCharsets;
 
-              class Test {
-                  public void test() {
-                      new StringEncoder(StandardCharsets.UTF_8);
-                  }
-              }
-              """
-          )
+                                class Test {
+                                    public void test() {
+                                        new StringEncoder(StandardCharsets.UTF_8);
+                                    }
+                                }
+                                """
+                )
         );
     }
 }
