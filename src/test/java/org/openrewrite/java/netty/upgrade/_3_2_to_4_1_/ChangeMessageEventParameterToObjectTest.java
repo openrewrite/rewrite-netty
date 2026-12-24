@@ -28,52 +28,52 @@ class ChangeMessageEventParameterToObjectTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipe(new ChangeMessageEventParameterToObject())
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "netty-3"));
+                .recipe(new ChangeMessageEventParameterToObject())
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "netty-3"));
     }
 
     @DocumentExample
     @Test
     void changeMessageEventToObject() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.jboss.netty.channel.ChannelHandlerContext;
-              import org.jboss.netty.channel.MessageEvent;
+                //language=java
+                java(
+                        """
+                                import org.jboss.netty.channel.ChannelHandlerContext;
+                                import org.jboss.netty.channel.MessageEvent;
 
-              class Test {
-                  public void channelRead(ChannelHandlerContext ctx, MessageEvent e) throws Exception {
-                  }
-              }
-              """,
-            """
-              import org.jboss.netty.channel.ChannelHandlerContext;
+                                class Test {
+                                    public void channelRead(ChannelHandlerContext ctx, MessageEvent e) throws Exception {
+                                    }
+                                }
+                                """,
+                        """
+                                import org.jboss.netty.channel.ChannelHandlerContext;
 
-              class Test {
-                  public void channelRead(ChannelHandlerContext ctx, Object e) throws Exception {
-                  }
-              }
-              """
-          )
+                                class Test {
+                                    public void channelRead(ChannelHandlerContext ctx, Object e) throws Exception {
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void leaveOtherMethodsAlone() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.jboss.netty.channel.ChannelHandlerContext;
-              import org.jboss.netty.channel.MessageEvent;
+                //language=java
+                java(
+                        """
+                                import org.jboss.netty.channel.ChannelHandlerContext;
+                                import org.jboss.netty.channel.MessageEvent;
 
-              class Test {
-                  public void messageReceived(ChannelHandlerContext ctx, MessageEvent e) throws Exception {
-                  }
-              }
-              """
-          )
+                                class Test {
+                                    public void messageReceived(ChannelHandlerContext ctx, MessageEvent e) throws Exception {
+                                    }
+                                }
+                                """
+                )
         );
     }
 }

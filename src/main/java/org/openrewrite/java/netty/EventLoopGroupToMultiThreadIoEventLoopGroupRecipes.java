@@ -101,8 +101,8 @@ public class EventLoopGroupToMultiThreadIoEventLoopGroupRecipes extends Recipe {
                 String group = constructor.getDeclaringType().getFullyQualifiedName();
                 String handler = HANDLERS.get(group);
                 if (handler == null ||
-                    SUPPORTED_CONSTRUCTORS.stream().noneMatch(m -> m.matches(constructor)) ||
-                    !targetAcceptsEventLoopGroup(getCursor())) {
+                        SUPPORTED_CONSTRUCTORS.stream().noneMatch(m -> m.matches(constructor)) ||
+                        !targetAcceptsEventLoopGroup(getCursor())) {
                     return nc;
                 }
 

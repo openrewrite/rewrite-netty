@@ -62,7 +62,7 @@ public class ChangeMessageEventParameterToObject extends Recipe {
                 maybeRemoveImport(MESSAGE_EVENT);
                 m = m.withParameters(ListUtils.map(m.getParameters(), param -> {
                     if (param instanceof J.VariableDeclarations &&
-                        TypeUtils.isOfClassType(((J.VariableDeclarations) param).getType(), MESSAGE_EVENT)) {
+                            TypeUtils.isOfClassType(((J.VariableDeclarations) param).getType(), MESSAGE_EVENT)) {
                         return toObject((J.VariableDeclarations) param);
                     }
                     return param;
