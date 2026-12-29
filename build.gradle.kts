@@ -13,6 +13,8 @@ recipeDependencies {
     parserClasspath("io.netty:netty-common:4.2+")
     parserClasspath("org.jboss.netty:netty:3.2.+")
 
+    testParserClasspath("io.netty.incubator:netty-incubator-codec-classes-quic:0.0.75.Final")
+    testParserClasspath("io.netty.incubator:netty-incubator-codec-http3:0.0.30.Final")
     testParserClasspath("io.netty.incubator:netty-incubator-transport-classes-io_uring:0.0.26.Final")
 }
 
