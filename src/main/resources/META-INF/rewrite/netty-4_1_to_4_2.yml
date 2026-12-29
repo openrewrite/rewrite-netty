@@ -49,6 +49,12 @@ recipeList:
       recursive: true
   - org.openrewrite.java.dependencies.ChangeDependency:
       oldGroupId: io.netty.incubator
+      oldArtifactId: netty-incubator-codec-quic
+      newGroupId: io.netty
+      newArtifactId: netty-codec-native-quic
+      newVersion: 4.2.x
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: io.netty.incubator
       oldArtifactId: netty-incubator-codec-classes-quic
       newGroupId: io.netty
       newArtifactId: netty-codec-classes-quic
@@ -65,6 +71,13 @@ recipeList:
       newGroupId: io.netty
       newArtifactId: netty-codec-http3
       newVersion: 4.2.x
+  # `netty-bom` 4.2 manages the classified `netty-codec-native-quic` as `runtime`, hiding the QUIC classes from compilation
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: io.netty
+      artifactId: netty-codec-classes-quic
+      version: 4.2.x
+      onlyIfUsing: io.netty.incubator.codec.quic.*
+      acceptTransitive: true
   - org.openrewrite.java.ChangePackage:
       oldPackageName: io.netty.incubator.codec.quic
       newPackageName: io.netty.handler.codec.quic
